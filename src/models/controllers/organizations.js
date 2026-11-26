@@ -1,6 +1,5 @@
-// Import any needed model functions
-import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
-import { getProjectsByOrganizationId } from '../models/projects.js';
+import { getAllOrganizations, getOrganizationDetails } from '../organizations.js';
+import { getProjectsByOrganizationId } from '../service_project.js';
 
 // Define any controller functions
 const showOrganizationsPage = async (req, res) => {

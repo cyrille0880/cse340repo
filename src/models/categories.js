@@ -1,6 +1,6 @@
 import db from './db.js'
 
-const getAllcategories = async() => {
+const getAllCategories = async() => {
     const query = `
     SELECT
         c.category_id,
@@ -24,4 +24,4 @@ const getAllcategories = async() => {
     return result.rows;
 }
 
-export {getAllcategories}  
+export { getAllCategories };

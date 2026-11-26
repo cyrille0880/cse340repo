@@ -1,5 +1,4 @@
-// Import any needed model functions
-import { getAllCategories } from '../models/categories.js';
+import { getAllCategories } from '../categories.js';
 
 // Define any controller functions
 const showCategoriesPage = async (req, res) => {

@@ -1,11 +1,15 @@
+
 import express from 'express';
 
-import { showHomePage } from './controllers/index.js';
-import { showOrganizationsPage } from './controllers/organizations.js';
-import { showProjectsPage } from './controllers/projects.js';
-import { showCategoriesPage } from './controllers/categories.js';
-import { testErrorPage } from './controllers/errors.js';
-import { showOrganizationDetailsPage } from './controllers/organizations.js';
+import { showHomePage } from './models/controllers/index.js';
+import {
+    showOrganizationsPage,
+    showOrganizationDetailsPage
+} from './models/controllers/organizations.js';
+import { showProjectsPage } from './models/controllers/service_project.js';
+import { showCategoriesPage } from './models/controllers/categories.js';
+import { testErrorPage } from './models/controllers/errors.js';
+
 
 const router = express.Router();
 
