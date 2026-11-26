@@ -11,6 +11,52 @@ const getAllprojects= async() => {
     return result.rows;
 }
 
+const getUpcomingProjects = async (number_of_projects) => {
+    if (!Number.isInteger(number_of_projects) || number_of_projects < 0) {
+        throw new RangeError('number_of_projects must be a non-negative integer');
+    }
+
+    const query = `
+        SELECT
+            sp.project_id,
+            sp.title,
+            sp.description,
+            sp.project_date AS date,
+            sp.location,
+            sp.organization_id,
+            o.name AS organization_name
+        FROM public.service_project AS sp
+        JOIN public.organization AS o
+            ON o.organization_id = sp.organization_id
+        WHERE sp.project_date >= CURRENT_DATE
+        ORDER BY sp.project_date ASC
+        LIMIT $1;
+    `;
+
+    const result = await db.query(query, [number_of_projects]);
+    return result.rows;
+};
+
+const getProjectDetails = async (id) => {
+    const query = `
+        SELECT
+            sp.project_id,
+            sp.title,
+            sp.description,
+            sp.project_date AS date,
+            sp.location,
+            sp.organization_id,
+            o.name AS organization_name
+        FROM public.service_project AS sp
+        JOIN public.organization AS o
+            ON o.organization_id = sp.organization_id
+        WHERE sp.project_id = $1;
+    `;
+
+    const result = await db.query(query, [id]);
+    return result.rows[0] ?? null;
+};
+
 
 
 
@@ -31,4 +77,9 @@ const getProjectsByOrganizationId = async (organizationId) => {
     const result = await db.query(query, [organizationId]);
     return result.rows;
 };
-export { getAllprojects, getProjectsByOrganizationId };
+export {
+    getAllprojects,
+    getUpcomingProjects,
+    getProjectDetails,
+    getProjectsByOrganizationId
+};
