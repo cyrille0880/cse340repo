@@ -10,7 +10,10 @@ import {
     showProjectsPage,
     showProjectDetailsPage
 } from './models/controllers/service_project.js';
-import { showCategoriesPage } from './models/controllers/categories.js';
+import {
+    showCategoriesPage,
+    showCategoryDetailsPage
+} from './models/controllers/categories.js';
 import { testErrorPage } from './models/controllers/errors.js';
 
 
@@ -21,6 +24,7 @@ router.get('/organizations', showOrganizationsPage);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/categories', showCategoriesPage);
+router.get('/category/:id', showCategoryDetailsPage);
 router.get('/test-error', testErrorPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 
