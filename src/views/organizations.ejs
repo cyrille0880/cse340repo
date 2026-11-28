@@ -2,16 +2,19 @@
     <main>
         <h1><%= title %></h1>
 
-        <p>Here are a few of our partner organizations:</p>
-        <ul>
+        <p class="page-intro">Meet the local organizations creating meaningful ways to serve.</p>
+        <ul class="card-grid">
             <% if (organizations.length === 0) { %>
-                <li>No organizations are available yet.</li>
+                <li class="empty-state">No organizations are available yet.</li>
             <% } else { %>
                 <% organizations.forEach(organization => { %>
-                    <li>
-                        <a href="/organization/<%= organization.organization_id %>">
-                            <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
-                            <strong><%= organization.name %></strong>: <%= organization.contact_email %>
+                    <li class="card">
+                        <a class="organization-card-link" href="/organization/<%= organization.organization_id %>">
+                            <img class="organization-logo" src="/images/<%= organization.logo_filename %>" alt="">
+                            <span>
+                                <strong class="organization-name"><%= organization.name %></strong>
+                                <span class="organization-email"><%= organization.contact_email %></span>
+                            </span>
                         </a>
                     </li>
                 <% }); %>

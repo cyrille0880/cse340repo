@@ -2,16 +2,21 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2><%= organizationDetails.name %></h2>
-    <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo">
-
-    <p>Description: <%= organizationDetails.description %></p>
-
-    <h3>Service Projects</h3>
-    <ul>
-        <% projects.forEach(project => { %>
-            <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
-        <% }) %>
-    </ul>
+    <article class="card detail-card">
+        <img class="organization-logo" src="/images/<%= organizationDetails.logo_filename %>" alt="">
+        <h2><%= organizationDetails.name %></h2>
+        <p class="detail-description"><%= organizationDetails.description %></p>
+        <p><strong>Contact:</strong> <a href="mailto:<%= organizationDetails.contact_email %>"><%= organizationDetails.contact_email %></a></p>
+        <h3>Service Projects</h3>
+        <% if (projects.length === 0) { %>
+            <p class="empty-state">This organization has no listed projects yet.</p>
+        <% } else { %>
+            <ul class="related-projects">
+                <% projects.forEach(project => { %>
+                    <li><a href="/project/<%= project.project_id %>"><%= project.title %></a></li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </article>
 </main>
 <%- include('partials/footer') %>

@@ -2,18 +2,14 @@
 <%- include('partials/header') %>
 <main>
     <h1><%= title %></h1>
-    <ul>
+    <p class="page-intro">Browse service opportunities by the kind of impact you want to make.</p>
+    <ul class="card-grid">
         <% categories.forEach(category => { %>
-    <li>
-        <strong><a href="/category/<%= category.category_id %>"><%= category.name %></a></strong>
-        <ul>
-            <% category.project_titles.forEach(title => { %>
-                <li><%= title %></li>
-            <% }); %>
-        </ul>
-    </li>
-<% }); %>
+            <li class="card">
+                <h2><a class="card-title-link" href="/category/<%= category.category_id %>"><%= category.name %></a></h2>
+                <p><%= category.project_titles.length %> <%= category.project_titles.length === 1 ? 'project' : 'projects' %></p>
+            </li>
+        <% }); %>
     </ul>
-   
 </main>
 <%- include('partials/footer') %>
