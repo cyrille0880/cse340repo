@@ -2,7 +2,7 @@ import {
     getAllCategories,
     getCategoryById,
     getProjectsByCategoryId
-} from '../categories.js';
+} from '../models/categories.js';
 
 const showCategoriesPage = async (req, res) => {
     const categories = await getAllCategories();

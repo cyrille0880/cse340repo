@@ -8,7 +8,12 @@
                 <li>No organizations are available yet.</li>
             <% } else { %>
                 <% organizations.forEach(organization => { %>
-                    <li><img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo"><strong><%= organization.name %></strong>: <%= organization.contact_email %></li>
+                    <li>
+                        <a href="/organization/<%= organization.organization_id %>">
+                            <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
+                            <strong><%= organization.name %></strong>: <%= organization.contact_email %>
+                        </a>
+                    </li>
                 <% }); %>
             <% } %>
         </ul>

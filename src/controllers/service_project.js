@@ -1,9 +1,8 @@
-
 import {
     getProjectDetails,
     getUpcomingProjects
-} from '../service_project.js';
-import { getCategoriesByProjectId } from '../categories.js';
+} from '../models/service_project.js';
+import { getCategoriesByProjectId } from '../models/categories.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
