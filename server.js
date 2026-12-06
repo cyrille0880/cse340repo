@@ -39,6 +39,11 @@ app.use((req, res, next) => {
  * Routes
  */
 // Use the imported router to handle routes
+
+
+// Allow Express to receive and process common POST data
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(router);
 
 // Catch-all route for 404 errors
