@@ -82,11 +82,26 @@ const showEditOrganizationForm = async (req, res) => {
 };
 
 
+
+// Check for validation errors
+const results = validationResult(req);
+if (!results.isEmpty()) {
+    // Validation failed - loop through errors
+    results.array().forEach((error) => {
+        req.flash('error', error.msg);
+    });
+
+    // Redirect back to the edit organization form
+    return res.redirect('/edit-organization/' + req.params.id);
+}
+
+
 export {
     showOrganizationsPage,
     showOrganizationDetailsPage,
     showNewOrganizationForm,
     processNewOrganizationForm,
     showEditOrganizationForm,
+    processEditOrganizationForm,
     organizationValidation
 };
