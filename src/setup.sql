@@ -21,6 +21,8 @@ VALUES
 ('UnityServe Volunteers', 'A volunteer coordination group supporting local charities and service initiatives.', 'hello@unityserve.org', 'unityserve-logo.png');
 
 
+
+
 CREATE TABLE service_project (
     project_id SERIAL PRIMARY KEY,
     organization_id INT NOT NULL REFERENCES organization(organization_id) ON DELETE CASCADE,
@@ -54,6 +56,7 @@ VALUES
 (3, 'Holiday Meal Packing & Delivery', 'Preparing and packaging holiday food boxes for homebound community members.', 'UnityServe Headquarters', '2026-12-23'),
 (3, 'Neighborhood River Cleanup', 'Removing plastic waste and debris along the riverbanks to protect local wildlife habitats.', 'Riverside Park Trailhead', '2027-01-14'),
 (3, 'After-School Homework Tutoring Hub', 'Volunteering to assist elementary school students with math and reading assignments.', 'Westside Community Club', '2027-01-28');
+
 
 CREATE TABLE category (
     category_id SERIAL PRIMARY KEY,

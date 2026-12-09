@@ -1,15 +1,26 @@
+import session from 'express-session';
 import router from './src/routes.js';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import express from 'express';
 import { testConnection } from './src/models/db.js';
 
+const SESSION_SECRET = process.env.SESSION_SECRET;
 const NODE_ENV = 'production';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = 3000;
 
 const app = express();
+
+// Set up session management
+app.use(session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
+}));
+
 
 // Serve static files from the public directory
 app.use(express.static(path.join(__dirname, 'public')));
