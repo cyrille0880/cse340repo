@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+    <p>Welcome, <%= name %>.</p>
+    <p><%= email %></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/users">Users</a></p>
+    <% } %>
+</main>
+<%- include('partials/footer') %>

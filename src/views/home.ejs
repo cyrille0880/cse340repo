@@ -7,6 +7,9 @@
             <h2>Welcome to the CSE 340 Service Network</h2>
             <p>Our mission is to promote service by connecting volunteers with meaningful opportunities in their communities.</p>
         </div>
+        <% if (isLoggedIn) { %>
+    <p><a href="/dashboard">My Dashboard</a></p>
+<% } %>
         <img src="/images/cse340-service-network.png" alt="CSE 340 Service Network">
     </section>
 </main>

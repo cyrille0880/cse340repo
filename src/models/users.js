@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import db from './db.js'
 
 const createUser = async (name, email, passwordHash) => {
@@ -22,4 +23,62 @@ const createUser = async (name, email, passwordHash) => {
     return result.rows[0].user_id;
 };
 
-export { createUser };
+const getAllUsers = async () => {
+    const query = `
+        SELECT users.user_id, users.name, users.email, roles.role_name
+        FROM users
+        JOIN roles ON roles.role_id = users.role_id
+        ORDER BY users.name, users.email;
+    `;
+
+    const result = await db.query(query);
+    return result.rows;
+};
+
+
+
+
+const findUserByEmail = async (email) => {
+    const query = `
+        SELECT users.user_id, users.name, users.email, users.password_hash, roles.role_name
+        FROM users
+        JOIN roles ON roles.role_id = users.role_id
+        WHERE users.email = $1
+    `;
+    const queryParams = [email];
+    
+    const result = await db.query(query, queryParams);
+
+    if (result.rows.length === 0) {
+        return null; // User not found
+    }
+    
+    return result.rows[0];
+};
+
+
+
+const verifyPassword = async (password, passwordHash) => {
+    return bcrypt.compare(password, passwordHash);
+};
+
+
+
+
+const authenticateUser = async (email, password) => {
+    const user = await findUserByEmail(email);
+    if (!user) {
+        return null;
+    }
+
+    const passwordIsValid = await verifyPassword(password, user.password_hash);
+    if (!passwordIsValid) {
+        return null;
+    }
+
+    const { password_hash, ...authenticatedUser } = user;
+    return authenticatedUser;
+};
+
+
+export { createUser, getAllUsers, authenticateUser };

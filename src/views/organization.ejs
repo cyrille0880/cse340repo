@@ -7,7 +7,9 @@
         <h2><%= organizationDetails.name %></h2>
         <p class="detail-description"><%= organizationDetails.description %></p>
         <p><strong>Contact:</strong> <a href="mailto:<%= organizationDetails.contact_email %>"><%= organizationDetails.contact_email %></a></p>
-        <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit</a></p>
+        <% if (user && user.role_name === 'admin') { %>
+            <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit</a></p>
+        <% } %>
         <h3>Service Projects</h3>
         <% if (projects.length === 0) { %>
             <p class="empty-state">This organization has no listed projects yet.</p>

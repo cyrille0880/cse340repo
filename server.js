@@ -50,6 +50,9 @@ app.use((req, res, next) => {
 
 // Middleware to make NODE_ENV available to all templates
 app.use((req, res, next) => {
+    res.locals.user = req.session?.user ?? null;
+    res.locals.isLoggedIn = Boolean(res.locals.user);
+
     res.locals.NODE_ENV = NODE_ENV;
     next();
 });
