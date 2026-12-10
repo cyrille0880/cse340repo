@@ -1,5 +1,5 @@
 import { body, validationResult } from 'express-validator';
-import { getAllOrganizations, getOrganizationDetails, createOrganization } from '../models/organizations.js';
+import { getAllOrganizations, getOrganizationDetails, createOrganization, updateOrganization } from '../models/organizations.js';
 import { getProjectsByOrganizationId } from '../models/service_project.js';
 
 
@@ -81,19 +81,28 @@ const showEditOrganizationForm = async (req, res) => {
     res.render('edit-organization', { title, organizationDetails });
 };
 
-
-
-// Check for validation errors
-const results = validationResult(req);
-if (!results.isEmpty()) {
-    // Validation failed - loop through errors
-    results.array().forEach((error) => {
+const processEditOrganizationForm = async (req, res) => {
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+        results.array().forEach((error) => {
         req.flash('error', error.msg);
-    });
+        });
 
-    // Redirect back to the edit organization form
-    return res.redirect('/edit-organization/' + req.params.id);
-}
+        return res.redirect(`/edit-organization/${req.params.id}`);
+    }
+
+    const { name, description, contactEmail, logoFilename } = req.body;
+    const organizationId = await updateOrganization(
+        req.params.id,
+        name,
+        description,
+        contactEmail,
+        logoFilename
+    );
+
+    req.flash('success', 'Organization updated successfully!');
+    res.redirect(`/organization/${organizationId}`);
+};
 
 
 export {
