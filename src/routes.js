@@ -18,6 +18,8 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processVolunteerSignup,
+    processVolunteerRemoval,
     projectValidation,
 } from './controllers/service_project.js';
 import {
@@ -42,6 +44,8 @@ router.get('/users', requireRole('admin'), showUsersPage);
 router.get('/organizations', showOrganizationsPage);
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
+router.post('/project/:id/volunteer', requireLogin, processVolunteerSignup);
+router.post('/project/:id/unvolunteer', requireLogin, processVolunteerRemoval);
 router.get('/categories', showCategoriesPage);
 router.get('/new-category', requireRole('admin'), showNewCategoryForm);
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);

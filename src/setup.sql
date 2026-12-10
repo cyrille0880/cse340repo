@@ -122,3 +122,16 @@ INSERT INTO roles (role_name, role_description) VALUES
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+
+-- ========================================
+-- Service Project Volunteer Table
+-- ========================================
+CREATE TABLE service_project_volunteer (
+    project_id INT NOT NULL REFERENCES service_project(project_id) ON DELETE CASCADE,
+    user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    PRIMARY KEY (project_id, user_id)
+);
+
+CREATE INDEX service_project_volunteer_user_id_idx
+    ON service_project_volunteer(user_id);

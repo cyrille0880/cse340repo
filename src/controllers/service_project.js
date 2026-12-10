@@ -3,6 +3,9 @@ import {
     getUpcomingProjects,
     createProject,
     updateProject,
+    addVolunteerToProject,
+    removeVolunteerFromProject,
+    getProjectsByVolunteerId,
 } from '../models/service_project.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
@@ -45,8 +48,35 @@ const showProjectDetailsPage = async (req, res) => {
     }
 
     const categories = await getCategoriesByProjectId(req.params.id);
+    const userId = req.session?.user?.user_id;
+    const volunteeredProjects = userId ? await getProjectsByVolunteerId(userId) : [];
+    const isVolunteering = volunteeredProjects.some(
+        volunteeredProject => Number(volunteeredProject.project_id) === Number(project.project_id)
+    );
     const title = 'Service Project Details';
-    res.render('project', { title, project, categories });
+    res.render('project', { title, project, categories, isVolunteering });
+};
+
+const processVolunteerSignup = async (req, res) => {
+    const project = await getProjectDetails(req.params.id);
+    if (!project) {
+        return res.status(404).send('Service project not found');
+    }
+
+    const added = await addVolunteerToProject(req.session.user.user_id, project.project_id);
+    req.flash('success', added ? 'You are now volunteering for this project.' : 'You are already volunteering for this project.');
+    res.redirect(`/project/${project.project_id}`);
+};
+
+const processVolunteerRemoval = async (req, res) => {
+    const project = await getProjectDetails(req.params.id);
+    if (!project) {
+        return res.status(404).send('Service project not found');
+    }
+
+    const removed = await removeVolunteerFromProject(req.session.user.user_id, project.project_id);
+    req.flash('success', removed ? 'You are no longer volunteering for this project.' : 'You were not signed up for this project.');
+    res.redirect(`/project/${project.project_id}`);
 };
 
 
@@ -132,5 +162,7 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processVolunteerSignup,
+    processVolunteerRemoval,
     projectValidation
 };

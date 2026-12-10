@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, getAllUsers, authenticateUser } from '../models/users.js';
+import { getProjectsByVolunteerId } from '../models/service_project.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -66,12 +67,14 @@ const processLogout = async (req, res) => {
     req.flash('success', 'Logout successful!');
     res.redirect('/login');
 };
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
+    const projects = await getProjectsByVolunteerId(user.user_id);
     res.render('dashboard', { 
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        projects
     });
 };
 

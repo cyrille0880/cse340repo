@@ -6,5 +6,25 @@
     <% if (user && user.role_name === 'admin') { %>
         <p><a href="/users">Users</a></p>
     <% } %>
+
+    <section aria-labelledby="volunteer-projects-heading">
+        <h2 id="volunteer-projects-heading">My Volunteer Projects</h2>
+        <% if (projects.length === 0) { %>
+            <p class="empty-state">You have not signed up to volunteer for any projects yet.</p>
+        <% } else { %>
+            <ul class="card-grid">
+                <% projects.forEach(project => { %>
+                    <li class="card">
+                        <h3><a class="card-title-link" href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+                        <p><strong>Date:</strong> <time datetime="<%= project.date %>"><%= project.date %></time></p>
+                        <p><strong>Organization:</strong> <%= project.organization_name %></p>
+                        <form action="/project/<%= project.project_id %>/unvolunteer" method="POST">
+                            <button class="volunteer-action-link" type="submit">Remove yourself as a volunteer</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } %>
+    </section>
 </main>
 <%- include('partials/footer') %>
