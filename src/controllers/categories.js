@@ -1,6 +1,8 @@
 import {
     getAllCategories,
     getCategoryById,
+    createCategory,
+    updateCategory,
     getProjectsByCategoryId,
     getCategoriesByProjectId,
     assignCategoryToProject,
@@ -25,6 +27,65 @@ const showCategoryDetailsPage = async (req, res) => {
     const title = 'Service Category Details';
 
     res.render('category', { title, category, projects });
+};
+
+const showNewCategoryForm = async (req, res) => {
+    const title = 'Create New Category';
+    res.render('new-category', { title });
+};
+
+const processNewCategoryForm = async (req, res) => {
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    if (name.length < 3 || name.length > 100) {
+        req.flash('error', 'Category name must be between 3 and 100 characters.');
+        return res.redirect('/new-category');
+    }
+
+    try {
+        await createCategory(name);
+        req.flash('success', 'Category created successfully.');
+        res.redirect('/categories');
+    } catch (error) {
+        if (error.code === '23505') {
+            req.flash('error', 'A category with that name already exists.');
+        } else {
+            console.error('Error creating category:', error);
+            req.flash('error', 'There was an error creating the category.');
+        }
+        res.redirect('/new-category');
+    }
+};
+
+const showEditCategoryForm = async (req, res) => {
+    const category = await getCategoryById(req.params.id);
+    if (!category) {
+        return res.status(404).send('Service category not found');
+    }
+
+    const title = 'Edit Category';
+    res.render('edit-category', { title, category });
+};
+
+const processEditCategoryForm = async (req, res) => {
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    if (name.length < 3 || name.length > 100) {
+        req.flash('error', 'Category name must be between 3 and 100 characters.');
+        return res.redirect(`/edit-category/${req.params.id}`);
+    }
+
+    try {
+        const categoryId = await updateCategory(req.params.id, name);
+        req.flash('success', 'Category updated successfully.');
+        res.redirect(`/category/${categoryId}`);
+    } catch (error) {
+        if (error.code === '23505') {
+            req.flash('error', 'A category with that name already exists.');
+        } else {
+            console.error('Error updating category:', error);
+            req.flash('error', 'There was an error updating the category.');
+        }
+        res.redirect(`/edit-category/${req.params.id}`);
+    }
 };
 
 
@@ -55,4 +116,13 @@ const processAssignCategoriesForm = async (req, res) => {
     res.redirect(`/project/${projectId}`);
 };
 
-export { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm };
+export {
+    showCategoriesPage,
+    showCategoryDetailsPage,
+    showNewCategoryForm,
+    processNewCategoryForm,
+    showEditCategoryForm,
+    processEditCategoryForm,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
+};

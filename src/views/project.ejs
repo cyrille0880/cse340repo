@@ -3,6 +3,7 @@
     <h1><%= title %></h1>
     <article class="card detail-card">
         <h2><%= project.title %></h2>
+        <p><a href="/edit-project/<%= project.project_id %>">Edit project</a></p>
         <p class="detail-description"><%= project.description %></p>
         <dl class="detail-list">
             <div>

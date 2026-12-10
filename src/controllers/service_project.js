@@ -2,6 +2,7 @@ import {
     getProjectDetails,
     getUpcomingProjects,
     createProject,
+    updateProject,
 } from '../models/service_project.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
@@ -56,6 +57,17 @@ const showNewProjectForm = async (req, res) => {
     res.render('new-project', { title, organizations });
 }
 
+const showEditProjectForm = async (req, res) => {
+    const project = await getProjectDetails(req.params.id);
+    if (!project) {
+        return res.status(404).send('Service project not found');
+    }
+
+    const organizations = await getAllOrganizations();
+    const title = 'Edit Service Project';
+    res.render('edit-project', { title, project, organizations });
+};
+
 const processNewProjectForm = async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -81,10 +93,44 @@ const processNewProjectForm = async (req, res) => {
         res.redirect('/new-project');
     }
 }
+
+const processEditProjectForm = async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        errors.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        return res.redirect(`/edit-project/${req.params.id}`);
+    }
+
+    const { title, description, location, date, organizationId } = req.body;
+
+    try {
+        const projectId = await updateProject(
+            req.params.id,
+            title,
+            description,
+            location,
+            date,
+            organizationId
+        );
+
+        req.flash('success', 'Service project updated successfully!');
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error updating service project:', error);
+        req.flash('error', 'There was an error updating the service project.');
+        res.redirect(`/edit-project/${req.params.id}`);
+    }
+};
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
     showNewProjectForm,
     processNewProjectForm,
+    showEditProjectForm,
+    processEditProjectForm,
     projectValidation
 };
